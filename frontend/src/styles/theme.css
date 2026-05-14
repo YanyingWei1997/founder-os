@@ -1,0 +1,188 @@
+/* ============================================
+   设计系统 — 暖米色 + 悬浮面板风格
+   参考图 1 (Be.run) / 图 4 / 图 7 的视觉语言
+   ============================================ */
+
+:root {
+  /* 背景层级 */
+  --bg-base: #e9e4d8;          /* 页面底色 — 温暖米色 */
+  --bg-base-alt: #ede8db;
+  --bg-panel: #ffffff;          /* 悬浮白色面板 */
+  --bg-card: #ffffff;
+  --bg-card-soft: #fbf9f4;      /* 轻微暖白 */
+  --bg-sidebar: #1d2229;        /* 深色 sidebar */
+  --bg-sidebar-hover: #2a3038;
+  --bg-dark-card: #1d2229;      /* 强调用深色卡片 */
+
+  /* 文字 */
+  --text-primary: #1d2229;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --text-faint: #d1d5db;
+  --text-on-dark: #ffffff;
+  --text-on-dark-secondary: #9ca3af;
+  --text-on-yellow: #1d2229;
+
+  /* 强调色 */
+  --accent-yellow: #fcc40e;     /* 主点缀色 */
+  --accent-yellow-soft: #fff4cc;
+  --accent-orange: #f97316;
+  --accent-red-soft: #fef0f0;
+  --accent-blue: #3b82f6;
+  --accent-blue-soft: #dbeafe;
+  --accent-green: #10b981;
+  --accent-green-soft: #d1fae5;
+  --accent-purple: #8b5cf6;
+  --accent-purple-soft: #ede9fe;
+
+  /* 边框 */
+  --border-light: rgba(0, 0, 0, 0.06);
+  --border-medium: rgba(0, 0, 0, 0.1);
+
+  /* 阴影 */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-floating: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --shadow-elevated: 0 12px 40px rgba(0, 0, 0, 0.08);
+
+  /* 圆角 */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* 字体 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+               "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Helvetica,
+               Arial, sans-serif;
+}
+
+/* ============================================
+   Element Plus 主题覆盖
+   ============================================ */
+:root {
+  --el-color-primary: #1d2229;
+  --el-color-primary-light-3: #4a5460;
+  --el-color-primary-light-5: #7a8492;
+  --el-color-primary-light-7: #c4c9d0;
+  --el-color-primary-light-8: #dde1e6;
+  --el-color-primary-light-9: #eef0f3;
+  --el-color-success: #10b981;
+  --el-color-warning: #fcc40e;
+  --el-color-danger: #ef4444;
+  --el-color-info: #6b7280;
+
+  --el-bg-color: #ffffff;
+  --el-bg-color-page: var(--bg-base);
+  --el-text-color-primary: var(--text-primary);
+  --el-text-color-regular: var(--text-secondary);
+  --el-text-color-secondary: var(--text-muted);
+  --el-border-color: var(--border-light);
+  --el-border-color-lighter: rgba(0, 0, 0, 0.04);
+  --el-border-radius-base: 12px;
+  --el-border-radius-small: 8px;
+  --el-border-radius-round: 24px;
+  --el-font-family: var(--font-sans);
+}
+
+/* ============================================
+   通用工具类
+   ============================================ */
+
+.panel {
+  background: var(--bg-panel);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.card-warm {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--border-light);
+}
+
+.card-dark {
+  background: var(--bg-dark-card);
+  color: var(--text-on-dark);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.greeting {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+}
+
+.greeting-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* 大型 KPI */
+.kpi-block .label {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.kpi-block .value {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.kpi-block .value.income { color: var(--accent-green); }
+.kpi-block .value.expense { color: var(--accent-red, #ef4444); }
+.kpi-block .value.warning { color: var(--accent-orange); }
+
+.kpi-block .delta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* 圆形彩色背景 — 用于装饰图标 */
+.icon-bubble {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.icon-bubble.yellow { background: var(--accent-yellow-soft); color: #b8860b; }
+.icon-bubble.orange { background: #ffe4d6; color: #c2410c; }
+.icon-bubble.red    { background: var(--accent-red-soft); color: #b91c1c; }
+.icon-bubble.blue   { background: var(--accent-blue-soft); color: #1e40af; }
+.icon-bubble.green  { background: var(--accent-green-soft); color: #065f46; }
+.icon-bubble.purple { background: var(--accent-purple-soft); color: #5b21b6; }
+.icon-bubble.dark   { background: var(--bg-dark-card); color: var(--accent-yellow); }
+
+/* 段落标题 */
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.2px;
+}
+
+.section-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* 收入/支出/中性的颜色文字类（页面间通用） */
+.text-income { color: var(--accent-green); font-weight: 600; }
+.text-expense { color: var(--accent-red, #ef4444); font-weight: 600; }
+.text-muted { color: var(--text-muted); }

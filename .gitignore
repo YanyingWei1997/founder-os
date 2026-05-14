@@ -1,0 +1,66 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# uv
+.uv-cache/
+
+# Node
+node_modules/
+dist/
+.vite/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build / dist
+build/
+*.app/
+*.dmg
+*.spec
+
+# 应用运行时数据（不上 git）
+data/*.db
+data/*.db-journal
+data/*.db-shm
+data/*.db-wal
+data/attachments/
+data/recordings/
+data/backups/
+backend/data/
+
+# 密钥与配置
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# 临时文件
+tmp/
+temp/
+*.tmp
+
+# 业务规划文档（私有）
+plan/
+docs/private/
